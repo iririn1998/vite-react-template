@@ -9,6 +9,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   ci:
     name: CI (Build, Typecheck, Lint, Format, Test)
@@ -32,17 +36,18 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Typecheck
-        run: pnpm run typecheck
+      - parallel:
+          - name: Typecheck
+            run: pnpm run typecheck
 
-      - name: Lint
-        run: pnpm run lint
+          - name: Lint
+            run: pnpm run lint
 
-      - name: Format check
-        run: pnpm run format:check
+          - name: Format check
+            run: pnpm run format:check
 
-      - name: Test
-        run: pnpm run test
+          - name: Test
+            run: pnpm run test
 
-      - name: Build
-        run: pnpm run build
+          - name: Build
+            run: pnpm run build
