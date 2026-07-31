@@ -12,6 +12,7 @@ export default defineConfig({
         unnamedComponents: "arrow-function",
       },
     ],
+    "typescript/consistent-type-definitions": ["error", "type"],
     "react/rules-of-hooks": "error",
     "react/only-export-components": ["warn", { allowConstantExport: true }],
   },
