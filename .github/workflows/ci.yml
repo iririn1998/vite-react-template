@@ -41,3 +41,6 @@ jobs:
 
           - name: Build
             run: vp run build
+
+          - name: Build Storybook
+            run: vp run build-storybook

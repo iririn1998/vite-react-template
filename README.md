@@ -12,6 +12,7 @@ React アプリケーションを素早く立ち上げるための、再利用�
 - React Compiler
 - Happy DOM（テスト環境）
 - destyle.css
+- [Storybook](https://storybook.js.org/)（コンポーネントカタログ）
 - mise による Node.js / pnpm のバージョン管理
 
 ビルド・テスト・Lint・フォーマットの設定は `vite.config.ts` に集約しています（`test` / `lint` / `fmt` ブロック）。
@@ -69,17 +70,68 @@ Vite+ のグローバル CLI をインストールしていない場合は、`pn
 
 バージョンを上げるときは `pnpm-workspace.yaml` の catalog を書き換えてから `vp install` を実行します。catalog の範囲外のバージョンを直接指定して追加しようとするとエラーになります。不要になったパッケージを `vp remove` すると、catalog のエントリも自動で削除されます（`cleanupUnusedCatalogs: true`）。
 
+## Storybook
+
+コンポーネントを単体で表示・確認するために [Storybook](https://storybook.js.org/)（`@storybook/react-vite`）を導入しています。
+
+```sh
+pnpm storybook
+```
+
+http://localhost:6006 で Storybook が開きます。静的サイトとして出力する場合は `pnpm build-storybook` を実行します（出力先は `storybook-static/`）。
+
+### 構成
+
+| ファイル                | 内容                                                                          |
+| ----------------------- | ----------------------------------------------------------------------------- |
+| `.storybook/main.ts`    | Storybook 本体の設定（ストーリーの探索パターン、アドオン）                    |
+| `.storybook/preview.ts` | すべてのストーリーに共通する設定。アプリと同じく `destyle.css` を読み込みます |
+| `src/**/*.stories.tsx`  | ストーリーファイル。`src/App.stories.tsx` がサンプルです                      |
+
+Vite の設定は `vite.config.ts` がそのまま読み込まれるため、React Compiler などのプラグインはアプリと同じ構成で動作します。
+
+アドオンは次の 2 つを有効にしています。
+
+- `@storybook/addon-docs`: ドキュメントページの自動生成（`tags: ["autodocs"]`）と MDX
+- `@storybook/addon-a11y`: アクセシビリティチェック（Accessibility パネル）
+
+### ストーリーの書き方
+
+ストーリーは CSF Factories 形式で書きます。`.storybook/preview.ts` を読み込み、`preview.meta()` と `meta.story()` で定義します。
+
+```tsx
+import preview from "../.storybook/preview.ts";
+import { Button } from "./Button.tsx";
+
+const meta = preview.meta({
+  component: Button,
+  tags: ["autodocs"],
+});
+
+export const Primary = meta.story({
+  args: { label: "Button" },
+});
+```
+
+### コンポーネントの Props 情報（docgen）について
+
+TypeScript 7.0 には Storybook がコンポーネントの型を読み取るためのコンパイラ API がないため、起動時に警告が表示され、Controls やドキュメントの Props 表は `react-docgen` による解析で生成されます。この解析方法は Storybook 12 で削除される予定です。
+
+TypeScript 7.1 以降に更新すると Storybook が TypeScript から直接型を読み取るようになり、警告も表示されなくなります。その際は devDependencies の `react-docgen` を削除してかまいません。
+
 ## 主なコマンド
 
-| コマンド            | 内容                                                       |
-| ------------------- | ---------------------------------------------------------- |
-| `pnpm dev`          | 開発サーバーを起動（`vp dev`）                             |
-| `pnpm build`        | 本番ビルド（`vp build`）                                   |
-| `pnpm preview`      | ビルド結果をプレビュー（`vp preview`）                     |
-| `pnpm check`        | フォーマット・Lint・型チェックをまとめて実行（`vp check`） |
-| `pnpm lint`         | Lint（`vp lint`）                                          |
-| `pnpm format`       | フォーマット（`vp fmt`）                                   |
-| `pnpm format:check` | フォーマットのチェックのみ（`vp fmt --check`）             |
-| `pnpm test`         | テストを実行（`vp test run`）                              |
+| コマンド               | 内容                                                       |
+| ---------------------- | ---------------------------------------------------------- |
+| `pnpm dev`             | 開発サーバーを起動（`vp dev`）                             |
+| `pnpm build`           | 本番ビルド（`vp build`）                                   |
+| `pnpm preview`         | ビルド結果をプレビュー（`vp preview`）                     |
+| `pnpm check`           | フォーマット・Lint・型チェックをまとめて実行（`vp check`） |
+| `pnpm lint`            | Lint（`vp lint`）                                          |
+| `pnpm format`          | フォーマット（`vp fmt`）                                   |
+| `pnpm format:check`    | フォーマットのチェックのみ（`vp fmt --check`）             |
+| `pnpm test`            | テストを実行（`vp test run`）                              |
+| `pnpm storybook`       | Storybook の開発サーバーを起動（ポート 6006）              |
+| `pnpm build-storybook` | Storybook を静的サイトとしてビルド（`storybook-static/`）  |
 
 `vp` はプロジェクトの `vite-plus` パッケージに含まれているため、上記のコマンドは追加のインストールなしで動作します。[Vite+ のグローバル CLI](https://viteplus.dev/guide/) をインストールしている場合は、`vp check` や `vp test` のように直接実行することもできます。
