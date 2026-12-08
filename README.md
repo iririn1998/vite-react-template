@@ -81,6 +81,5 @@ Vite+ のグローバル CLI をインストールしていない場合は、`pn
 | `pnpm format`       | フォーマット（`vp fmt`）                                   |
 | `pnpm format:check` | フォーマットのチェックのみ（`vp fmt --check`）             |
 | `pnpm test`         | テストを実行（`vp test run`）                              |
-| `pnpm typecheck`    | TypeScript の型チェック（`tsc -b`）                        |
 
 `vp` はプロジェクトの `vite-plus` パッケージに含まれているため、上記のコマンドは追加のインストールなしで動作します。[Vite+ のグローバル CLI](https://viteplus.dev/guide/) をインストールしている場合は、`vp check` や `vp test` のように直接実行することもできます。

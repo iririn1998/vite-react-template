@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   ci:
-    name: CI (Build, Typecheck, Lint, Format, Test)
+    name: CI (Check, Test, Build)
     runs-on: ubuntu-latest
 
     steps:
@@ -32,14 +32,9 @@ jobs:
           cache: true
 
       - parallel:
-          - name: Typecheck
-            run: vp run typecheck
-
-          - name: Lint
-            run: vp run lint
-
-          - name: Format check
-            run: vp run format:check
+          # Format check, lint and type check
+          - name: Check
+            run: vp run check
 
           - name: Test
             run: vp run test

@@ -11,8 +11,7 @@
     "format": "vp fmt",
     "format:check": "vp fmt --check",
     "preview": "vp preview",
-    "test": "vp test run --passWithNoTests",
-    "typecheck": "tsc -b"
+    "test": "vp test run --passWithNoTests"
   },
   "dependencies": {
     "destyle.css": "catalog:",
