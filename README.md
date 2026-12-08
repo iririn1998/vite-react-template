@@ -58,14 +58,16 @@ pnpm dev
 
 依存パッケージのバージョンは、すべて `pnpm-workspace.yaml` の [catalog](https://pnpm.io/catalogs) で管理しています。`package.json` には `"catalog:"` とだけ記載し、実際のバージョンは catalog 側に書きます。
 
-`catalogMode: strict` を設定しているため、通常どおり追加するだけで catalog に登録されます。
+パッケージの追加には `vp add` を使います。`catalogMode: strict` を設定しているため、追加するだけで catalog に登録されます。
 
 ```sh
-pnpm add <package>
-pnpm add -D <package>
+vp add <package>
+vp add -D <package>
 ```
 
-バージョンを上げるときは `pnpm-workspace.yaml` の catalog を書き換えてから `pnpm install` を実行します。catalog の範囲外のバージョンを直接指定して追加しようとするとエラーになります。不要になったパッケージを `pnpm remove` すると、catalog のエントリも自動で削除されます（`cleanupUnusedCatalogs: true`）。
+Vite+ のグローバル CLI をインストールしていない場合は、`pnpm exec vp add <package>` のようにプロジェクトの `vp` を実行してください。
+
+バージョンを上げるときは `pnpm-workspace.yaml` の catalog を書き換えてから `vp install` を実行します。catalog の範囲外のバージョンを直接指定して追加しようとするとエラーになります。不要になったパッケージを `vp remove` すると、catalog のエントリも自動で削除されます（`cleanupUnusedCatalogs: true`）。
 
 ## 主なコマンド
 
