@@ -54,6 +54,19 @@ pnpm dev
 
 ターミナルに表示された URL をブラウザで開いてください。
 
+## 依存パッケージの管理
+
+依存パッケージのバージョンは、すべて `pnpm-workspace.yaml` の [catalog](https://pnpm.io/catalogs) で管理しています。`package.json` には `"catalog:"` とだけ記載し、実際のバージョンは catalog 側に書きます。
+
+`catalogMode: strict` を設定しているため、通常どおり追加するだけで catalog に登録されます。
+
+```sh
+pnpm add <package>
+pnpm add -D <package>
+```
+
+バージョンを上げるときは `pnpm-workspace.yaml` の catalog を書き換えてから `pnpm install` を実行します。catalog の範囲外のバージョンを直接指定して追加しようとするとエラーになります。不要になったパッケージを `pnpm remove` すると、catalog のエントリも自動で削除されます（`cleanupUnusedCatalogs: true`）。
+
 ## 主なコマンド
 
 | コマンド            | 内容                                                       |

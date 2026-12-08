@@ -183,6 +183,45 @@ settings:
 
 catalogs:
   default:
+    '@babel/core':
+      specifier: ^7.29.7
+      version: 7.29.7
+    '@rolldown/plugin-babel':
+      specifier: ^0.2.3
+      version: 0.2.3
+    '@types/babel__core':
+      specifier: ^7.20.5
+      version: 7.20.5
+    '@types/node':
+      specifier: ^26.6.11
+      version: 26.6.11
+    '@types/react':
+      specifier: ^19.2.17
+      version: 19.2.17
+    '@types/react-dom':
+      specifier: ^19.2.3
+      version: 19.2.3
+    '@vitejs/plugin-react':
+      specifier: ^6.0.4
+      version: 6.0.5
+    babel-plugin-react-compiler:
+      specifier: ^1.0.0
+      version: 1.0.0
+    destyle.css:
+      specifier: ^4.0.1
+      version: 4.0.1
+    happy-dom:
+      specifier: ^20.11.1
+      version: 20.11.1
+    react:
+      specifier: ^19.2.8
+      version: 19.2.8
+    react-dom:
+      specifier: ^19.2.8
+      version: 19.2.8
+    typescript:
+      specifier: ~6.0.2
+      version: 6.0.3
     vite:
       specifier: npm:@voidzero-dev/vite-plus-core@8.4.0
       version: 8.4.0
@@ -198,44 +237,44 @@ importers:
   .:
     dependencies:
       destyle.css:
-        specifier: ^4.0.1
+        specifier: 'catalog:'
         version: 4.0.1
       react:
-        specifier: ^19.2.8
+        specifier: 'catalog:'
         version: 19.2.8
       react-dom:
-        specifier: ^19.2.8
+        specifier: 'catalog:'
         version: 19.2.8(react@19.2.8)
     devDependencies:
       '@babel/core':
-        specifier: ^7.29.7
+        specifier: 'catalog:'
         version: 7.29.7
       '@rolldown/plugin-babel':
-        specifier: ^0.2.3
+        specifier: 'catalog:'
         version: 0.2.3(@babel/core@7.29.7)(@babel/runtime@7.29.17)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3))(rolldown@1.2.1)
       '@types/babel__core':
-        specifier: ^7.20.5
+        specifier: 'catalog:'
         version: 7.20.5
       '@types/node':
-        specifier: ^26.6.11
+        specifier: 'catalog:'
         version: 26.6.11
       '@types/react':
-        specifier: ^19.2.17
+        specifier: 'catalog:'
         version: 19.2.17
       '@types/react-dom':
-        specifier: ^19.2.3
+        specifier: 'catalog:'
         version: 19.2.3(@types/react@19.2.17)
       '@vitejs/plugin-react':
-        specifier: ^6.0.4
+        specifier: 'catalog:'
         version: 6.0.5(@rolldown/plugin-babel@0.2.3(@babel/core@7.29.7)(@babel/runtime@7.29.17)(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3))(rolldown@1.2.1))(@voidzero-dev/vite-plus-core@8.4.0(@types/node@26.6.11)(tsrs@7.1.0-beta.tsrs7)(typescript@6.0.3))(babel-plugin-react-compiler@1.0.0)
       babel-plugin-react-compiler:
-        specifier: ^1.0.0
+        specifier: 'catalog:'
         version: 1.0.0
       happy-dom:
-        specifier: ^20.11.1
+        specifier: 'catalog:'
         version: 20.11.1
       typescript:
-        specifier: ~6.0.2
+        specifier: 'catalog:'
         version: 6.0.3
       vite:
         specifier: 'catalog:'
