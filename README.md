@@ -115,9 +115,9 @@ export const Primary = meta.story({
 
 ### コンポーネントの Props 情報（docgen）について
 
-TypeScript 7.0 には Storybook がコンポーネントの型を読み取るためのコンパイラ API がないため、起動時に警告が表示され、Controls やドキュメントの Props 表は `react-docgen` による解析で生成されます。この解析方法は Storybook 12 で削除される予定です。
+Controls やドキュメントの Props 表は、Storybook がプロジェクトの TypeScript からコンポーネントの型を直接読み取って生成します。Props の型・必須かどうか・デフォルト値・JSDoc コメントが反映されます。
 
-TypeScript 7.1 以降に更新すると Storybook が TypeScript から直接型を読み取るようになり、警告も表示されなくなります。その際は devDependencies の `react-docgen` を削除してかまいません。
+この仕組みには TypeScript 7.1 以降の API が必要です。TypeScript 7.0 では使えず、起動時に警告が表示されます。そのため `pnpm-workspace.yaml` の catalog では TypeScript を `~7.1.1-rc`（7.1 の RC 版）に指定しています。7.1 の正式版が公開された後に依存関係を更新すると、この指定のまま正式版に上がります。
 
 ## 主なコマンド
 
