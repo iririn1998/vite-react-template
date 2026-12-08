@@ -8,13 +8,13 @@ React アプリケーションを素早く立ち上げるための、再利用�
 
 - React 19
 - TypeScript
-- Vite
+- [Vite+](https://viteplus.dev/)（Vite / Vitest / Oxlint / Oxfmt を `vp` コマンドに統合したツールチェーン）
 - React Compiler
-- Vitest + Happy DOM
-- Oxlint
-- Oxfmt
+- Happy DOM（テスト環境）
 - destyle.css
 - mise による Node.js / pnpm のバージョン管理
+
+ビルド・テスト・Lint・フォーマットの設定は `vite.config.ts` に集約しています（`test` / `lint` / `fmt` ブロック）。
 
 ルーティング、状態管理、UI ライブラリなどは含めていません。派生プロジェクトの要件に合わせて選択してください。
 
@@ -53,3 +53,19 @@ pnpm dev
 ```
 
 ターミナルに表示された URL をブラウザで開いてください。
+
+## 主なコマンド
+
+| コマンド            | 内容                                                       |
+| ------------------- | ---------------------------------------------------------- |
+| `pnpm dev`          | 開発サーバーを起動（`vp dev`）                             |
+| `pnpm build`        | 本番ビルド（`vp build`）                                   |
+| `pnpm preview`      | ビルド結果をプレビュー（`vp preview`）                     |
+| `pnpm check`        | フォーマット・Lint・型チェックをまとめて実行（`vp check`） |
+| `pnpm lint`         | Lint（`vp lint`）                                          |
+| `pnpm format`       | フォーマット（`vp fmt`）                                   |
+| `pnpm format:check` | フォーマットのチェックのみ（`vp fmt --check`）             |
+| `pnpm test`         | テストを実行（`vp test run`）                              |
+| `pnpm typecheck`    | TypeScript の型チェック（`tsc -b`）                        |
+
+`vp` はプロジェクトの `vite-plus` パッケージに含まれているため、上記のコマンドは追加のインストールなしで動作します。[Vite+ のグローバル CLI](https://viteplus.dev/guide/) をインストールしている場合は、`vp check` や `vp test` のように直接実行することもできます。
